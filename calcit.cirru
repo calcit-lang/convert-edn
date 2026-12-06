@@ -24,7 +24,7 @@
                 source $ decode-map-as (fs/readFileSync |data/source.edn |utf8) 'String
                 parsed $ .parse edn-host source
                 js-data $ .toJS edn-host parsed
-                content $ format-cirru-edn $ to-calcit-data js-data
+                content $ format-cirru-edn $ calcit.js/to-calcit-data js-data
               fs/writeFileSync |data/target.cirru content
             println |Finished
           :examples $ []
