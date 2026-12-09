@@ -10,21 +10,18 @@
   :files $ {} $ 'app.main
     %{} 'FileEntry
       :defs $ {}
-        'JsEdnHost $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ deftrait JsEdnHost
-            .parse $ Fn app.main/JsEdnHost String $ -> Dynamic
-            .toJS $ Fn app.main/JsEdnHost Dynamic $ -> Dynamic
+        'convert-edn-text $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defn convert-edn-text (source) source
           :examples $ []
-          :ffi $ {} (:backend :js) (:kind :external-object) (:target :node)
-          :schema $ quote Trait
+          :ffi $ {} (:target :node)
+            :js $ {} (:file |js-ffi-assets/convert-edn.js)
+              :modules $ {} (:jsedn |jsedn) (:procs |@calcit/procs)
+          :schema $ quote $ Fn String (-> String) (:features :js-ffi)
         'convert-file! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn convert-file! ()
             let
-                edn-host $ js-cast jsedn 'app.main/JsEdnHost
                 source $ decode-map-as (fs/readFileSync |data/source.edn |utf8) 'String
-                parsed $ .parse edn-host source
-                js-data $ .toJS edn-host parsed
-                content $ format-cirru-edn $ calcit.js/to-calcit-data js-data
+                content $ convert-edn-text source
               fs/writeFileSync |data/target.cirru content
             println |Finished
           :examples $ []
@@ -46,5 +43,5 @@
           :schema $ quote $ Fn (-> Unit) (:features :io)
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns app.main
-          :require (|fs :as fs) (|jsedn :default jsedn)
+          :require (|fs :as fs)
             calcit.test :refer $ is=
