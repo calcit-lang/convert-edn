@@ -61,6 +61,28 @@ jobs:
       - name: Run Calcit tests
         run: calcit calcit.cirru test --require-match
 
+      - name: Load released shared test runner
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: calcit-lang/calcit
+          ref: 0.78.0
+          path: .calcit/core-test-tools
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/run-core-tests.mjs
+            /scripts/core-test-protocol.mjs
+            /scripts/core-tests-exclusions.cirru
+            /docs/installation/wasm-support.md
+
+      - name: Replay definition tests on native, JavaScript, and WASM
+        run: |
+          export CALCIT_BIN="$(command -v calcit)"
+          node .calcit/core-test-tools/scripts/run-core-tests.mjs \
+            --snapshot calcit.cirru --entry default --backend native,js,wasm \
+            --exclusions .calcit/core-test-tools/scripts/core-tests-exclusions.cirru \
+            --support-matrix .calcit/core-test-tools/docs/installation/wasm-support.md
+
       - name: Compile and run JavaScript target
         run: |
           set -euo pipefail
