@@ -1,6 +1,6 @@
 # EDN to Cirru EDN converter
 
-在线浏览源码（Calcit Viewer）：[calcit-lang/convert-edn](https://repo.calcit-lang.org/calcit-viewer/?repo=calcit-lang/convert-edn)
+在线浏览源码（Calcit Viewer）：<a href="https://repo.calcit-lang.org/calcit-viewer/?repo=calcit-lang/convert-edn" target="_blank" rel="noopener noreferrer">calcit-lang/convert-edn</a>
 
 使用配对的 Calcit / `@calcit/procs` **0.78.0** 将 `data/source.edn` 转换为 `data/target.cirru`。运行转换会覆盖目标文件，请先保留需要的旧输出。
 
