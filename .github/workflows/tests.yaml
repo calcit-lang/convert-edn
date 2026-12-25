@@ -35,11 +35,11 @@ jobs:
           export PATH="$RUNNER_TEMP/bin:$PATH"
           yarn --version
 
-      - uses: calcit-lang/setup-calcit@v1.5.4
+      - id: calcit
+        uses: calcit-lang/setup-calcit@v1.6.0
         with:
           deps-file: deps.cirru
           tools: calcit,caps
-          caps-version: "0.2.1"
 
       - name: Install Calcit modules
         run: caps --ci --strict
@@ -65,7 +65,7 @@ jobs:
         uses: actions/checkout@v7.0.1
         with:
           repository: calcit-lang/calcit
-          ref: 0.78.0
+          ref: ${{ steps.calcit.outputs.version }}
           path: .calcit/core-test-tools
           persist-credentials: false
           sparse-checkout-cone-mode: false
